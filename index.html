@@ -69,8 +69,7 @@ footer{text-align:center;padding:25px 18px;color:#d9c994;font-size:13px;line-hei
  </form>
  <form id="signupForm" class="hidden">
   <label>Jméno v rodině<select id="signupName" required>
-   <option value="">Vyber své jméno</option><option>Míša</option><option>Péťa</option><option>Pavlínka</option><option>Míša Jr.</option>
-  </select></label>
+<option value="">Vyber své jméno</option><option>Michal</option><option>Míša</option><option>Pavlínka</option><option>Petra</option>  </select></label>
   <label>E-mail<input id="signupEmail" type="email" autocomplete="email" required></label>
   <label>Heslo (alespoň 6 znaků)<input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required></label>
   <button type="submit">Vytvořit účet</button>
@@ -97,8 +96,7 @@ footer{text-align:center;padding:25px 18px;color:#d9c994;font-size:13px;line-hei
   <h2 id="formTitle">Co by udělalo radost? 🎁</h2>
   <form id="wishForm">
    <label>Název přání<input id="wishName" maxlength="150" required></label>
-   <label>Komu přání patří<select id="wishRecipient" required><option>Míša</option><option>Péťa</option><option>Pavlínka</option><option>Míša Jr.</option></select></label>
-   <label>Odkaz na dárek<input id="wishLink" type="url" placeholder="https://..."></label>
+<label>Komu přání patří<select id="wishRecipient" required><option>Michal</option><option>Míša</option><option>Pavlínka</option><option>Petra</option></select></label>   <label>Odkaz na dárek<input id="wishLink" type="url" placeholder="https://..."></label>
    <label>Fotka produktu (volitelné)<input id="wishPhoto" type="file" accept="image/jpeg,image/png,image/webp,image/heic"></label>
    <p class="small">Fotka se nahraje do rodinného úložiště. Doporučená velikost do 5 MB.</p>
    <label>Poznámka<textarea id="wishNote" rows="3" maxlength="1000"></textarea></label>
@@ -115,8 +113,7 @@ footer{text-align:center;padding:25px 18px;color:#d9c994;font-size:13px;line-hei
 const SUPABASE_URL = 'https://zwkxjzioxzrsasqjsemx.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_7pm8d4TfDW6Nb5N201RJQg_LEob1TMP';
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const family=[{name:'Míša',icon:'⚽'},{name:'Péťa',icon:'☕'},{name:'Pavlínka',icon:'🏋️'},{name:'Míša Jr.',icon:'🎮'}];
-let session=null, authUser=null, currentUser='', currentList='', editingId=null, wishes=[], profiles={}, toastTimer=null;
+const family=[{name:'Michal',icon:'⚽'},{name:'Míša',icon:'🎮'},{name:'Pavlínka',icon:'🏋️'},{name:'Petra',icon:'☕'}];let session=null, authUser=null, currentUser='', currentList='', editingId=null, wishes=[], profiles={}, toastTimer=null;
 const $=id=>document.getElementById(id);
 function notify(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',4500)}
 function showOnly(section){['authPanel','welcome','wishlist'].forEach(id=>$(id).classList.toggle('hidden',id!==section))}
